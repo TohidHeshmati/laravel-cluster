@@ -4,5 +4,10 @@ nodes:
 - role: control-plane
   extraPortMappings:
   - containerPort: 30001
-    hostPort: 8080
+    hostPort: 83         # Mac Port
     protocol: TCP
+  - containerPort: 443
+    hostPort: 443
+    protocol: TCP
+networking:
+  apiServerAddress: "127.0.0.1"

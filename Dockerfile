@@ -15,7 +15,9 @@ COPY . .
 RUN composer install --no-dev --optimize-autoloader --no-scripts
 
 # 5. Set permissions
-RUN chown -R www-data:www-data storage bootstrap/cache
+RUN mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache bootstrap/cache \
+    && chown -R www-data:www-data /app \
+    && chmod -R 775 storage bootstrap/cache
 
 ENV SERVER_NAME=":80"
 ENV APP_RUNTIME="Laravel\Octane\FrankenPhp\Runtime"
