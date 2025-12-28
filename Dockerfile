@@ -1,23 +1,23 @@
-FROM php:8.3-fpm
+FROM dunglas/frankenphp:1.3-php8.4
 
-# Install system dependencies
-RUN apt-get update && apt-get install -y \
-    libpng-dev libzip-dev zip unzip git curl nginx
+# 1. Install system dependencies & PHP extensions
+RUN install-php-extensions pdo_mysql gd zip intl bcmath opcache
 
-# Install PHP extensions
-RUN docker-php-ext-install pdo_mysql gd zip
-
-# Get Composer
+# 2. Get Composer from the official image
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
-WORKDIR /var/www
+WORKDIR /app
+
+# 3. Copy everything
 COPY . .
 
-# Install dependencies
-RUN composer install --no-dev --optimize-autoloader
+# 4. Install dependencies (now composer will be found)
+RUN composer install --no-dev --optimize-autoloader --no-scripts
 
-# Set permissions
-RUN chown -R www-data:www-data /var/www/storage /var/www/cache
+# 5. Set permissions
+RUN chown -R www-data:www-data storage bootstrap/cache
+
+ENV SERVER_NAME=":80"
+ENV APP_RUNTIME="Laravel\Octane\FrankenPhp\Runtime"
 
 EXPOSE 80
-CMD ["php", "artisan", "serve", "--host=0.0.0.0", "--port=80"]
