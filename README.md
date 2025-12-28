@@ -28,3 +28,5 @@ Check Logs: kubectl logs -f -l app.kubernetes.io/name=interview-chart
 
 • Tail Logs: `kubectl logs -f -l app.kubernetes.io/name=interview-chart`
 
+update values:
+helm upgrade --install interview-api ./charts/interview-chart -f charts/interview-chart/values.yaml
