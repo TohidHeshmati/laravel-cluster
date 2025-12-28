@@ -33,6 +33,24 @@ helm upgrade --install interview-api ./charts/interview-chart -f charts/intervie
 or
 helm upgrade interview-api ./charts/interview-chart
 
+restart deplyment:
+kubectl rollout restart deployment interview-api-interview-chart
+
+rollback bad migration:
+kubectl exec $POD_NAME -- php artisan migrate:rollback
+
+
 
 to run the tests:
 php artisan test --env=testing
+
+
+post endpoint:
+```bash
+curl -X POST http://localhost:83/api/save-data \
+     -H "Content-Type: application/json" \
+     -H "Accept: application/json" \
+     -d '{"argument": "Testing the K8s internal DB connection"}'
+```
+get endpoint:
+http://localhost:83/api/save-data
