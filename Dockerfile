@@ -14,8 +14,14 @@ COPY . .
 # 4. Install dependencies (now composer will be found)
 RUN composer install --no-dev --optimize-autoloader --no-scripts
 
+# Clear any local caches that might have been copied over
+RUN php artisan config:clear && \
+    php artisan route:clear && \
+    php artisan view:clear
+
 # 5. Set permissions
-RUN mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache bootstrap/cache \
+RUN chmod +x docker-entrypoint.sh \
+    && mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache bootstrap/cache \
     && chown -R www-data:www-data /app \
     && chmod -R 775 storage bootstrap/cache
 
@@ -23,3 +29,5 @@ ENV SERVER_NAME=":80"
 ENV APP_RUNTIME="Laravel\Octane\FrankenPhp\Runtime"
 
 EXPOSE 80
+
+ENTRYPOINT ["./docker-entrypoint.sh"]

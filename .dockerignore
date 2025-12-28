@@ -1,0 +1,8 @@
+.git
+vendor
+node_modules
+bootstrap/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/framework/cache/*
+.env
