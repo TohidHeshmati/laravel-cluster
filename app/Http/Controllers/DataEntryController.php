@@ -20,4 +20,12 @@ class DataEntryController extends Controller
             'data'   => $entry
         ], 201);
     }
+
+    public function index()
+    {
+        return response()->json([
+            'status' => 'success',
+            'data' => DataEntry::all()
+        ]);
+    }
 }
