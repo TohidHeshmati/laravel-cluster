@@ -30,3 +30,7 @@ Check Logs: kubectl logs -f -l app.kubernetes.io/name=interview-chart
 
 update values:
 helm upgrade --install interview-api ./charts/interview-chart -f charts/interview-chart/values.yaml
+
+
+to run the tests:
+php artisan test --env=testing
